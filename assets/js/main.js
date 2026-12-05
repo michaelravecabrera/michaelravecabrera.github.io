@@ -473,6 +473,7 @@
       var type = form.elements.type.value, from = form.elements.email.value.trim();
       var subject = "Project inquiry" + (type ? ": " + type : "") + " (" + name + ")";
       var body = msg + "\n\n" + name + (from ? "\n" + from : "");
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "Email: contact form", title: "Email: contact form", event: true });  // name only, never the message
       location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
