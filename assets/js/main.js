@@ -26,7 +26,7 @@
   // row. Each corner hides about one logo width, so a logo shows on the next row right as it
   // finishes leaving the last one.
   // Gaps (and if needed logo size) adjust to the window width.
-  // Phones keep the static wrap.
+  // Phones get a plain CSS scroll instead (style.css).
   var ticker = document.querySelector(".ticker");
   var rows = ticker ? ticker.querySelectorAll(".ticker-track") : [];
   if (rows.length === 2) {
@@ -352,7 +352,8 @@
     var chips = group.querySelectorAll(".chip");
     var secs = scope.querySelectorAll("section[data-cat]");
     function offset() {
-      return (bar ? bar.offsetHeight : 0) + (head && getComputedStyle(head).position === "sticky" ? head.offsetHeight : 0) + 8;
+      var stuck = function (el) { return el && getComputedStyle(el).position === "sticky" ? el.offsetHeight : 0; };  // the bar isn't sticky on phones
+      return stuck(bar) + stuck(head) + 8;
     }
     function go(el, smooth) {
       window.scrollTo({ top: Math.max(el.getBoundingClientRect().top + window.scrollY - offset(), 0), behavior: smooth ? undefined : "instant" });

@@ -693,3 +693,31 @@ html.has-vbox { overflow: hidden; scrollbar-gutter: stable; }
 .steps-3 .step-ico { top: 0; }
 .steps-3 .seg { margin-right: 84px; }
 @media (max-width: 760px) { .steps-3 .seg { margin-right: 64px; } }
+
+/* Site pass 12-07: orphans, mobile nav, jump links, phone ticker */
+body { text-wrap: pretty; }
+.nav li > a { display: inline-block; }
+.browse-label strong span { color: inherit; font-size: inherit; display: inline; }
+h3, .proof strong, .browse-label strong, .more-text strong { text-wrap: balance; }
+.chipbar .chips { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 760px) {
+  .nav { justify-content: space-between; gap: 0 8px; overflow: visible; margin-right: 0; padding-right: 0; }
+  .nav a { font-size: 15px; }
+  .chipbar { position: static; padding-top: 4px; }
+  .chipbar .chips { gap: 0 20px; }
+  .chipbar .chip { font-size: 15px; padding-bottom: 8px; }
+  .btns > .btn { flex: 1 1 auto; }
+  .browse-label .bl-long { display: none; }
+  .browse-card { gap: 8px; padding: 8px 10px; }
+  .browse-ico { width: 28px; height: 28px; }
+  .browse-go { font-size: 18px; }
+  .wip br { display: none; }
+}
+@media (max-width: 374px) { .nav a { font-size: 14px; } }
+@media (max-width: 339px) { .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ticker-view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ticker-track { flex-wrap: nowrap; width: max-content; justify-content: flex-start; gap: 36px; padding-right: 36px; animation: ticker 32s linear infinite; }
+  .ticker-track li[aria-hidden="true"] { display: block; }
+}
+.form label small { margin-top: -4px; }
