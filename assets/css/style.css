@@ -721,3 +721,5 @@ h3, .proof strong, .browse-label strong, .more-text strong { text-wrap: balance;
   .ticker-track li[aria-hidden="true"] { display: block; }
 }
 .form label small { margin-top: -4px; }
+/* Workflow ticker sits in the page width like Home's logos (12-07) */
+@media (max-width: 760px) { .work-ticker .ticker-view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } }
