@@ -186,6 +186,13 @@
       vbox.appendChild(tip);
       vbox.classList.add("has-note");
     }
+    if (el.dataset.own) {  // who owns it, under the quality tip
+      var own = document.createElement("p");
+      own.className = "vbox-note vbox-tip vbox-own";
+      own.textContent = el.dataset.own;
+      vbox.appendChild(own);
+      vbox.classList.add("has-note");
+    }
     var browse = el.closest("#work") && document.querySelector(".work-head .browse");
     if (browse) {  // Home Featured: the "all work" buttons sit under the player so nobody takes Featured as everything
       var more = browse.cloneNode(true);
@@ -393,7 +400,7 @@
   // Lightbox for design images.
   var box = document.getElementById("lightbox");
   if (box && typeof box.showModal === "function") {
-    var img = box.querySelector("img"), vid = box.querySelector("video"), cap = box.querySelector("figcaption"), list = [], idx = 0;
+    var img = box.querySelector("img"), vid = box.querySelector("video"), cap = box.querySelector("figcaption"), own = box.querySelector(".lb-own"), list = [], idx = 0;
     function show(i) {
       idx = (i + list.length) % list.length;
       var a = list[idx], isVid = a.hasAttribute("data-video") && vid;
@@ -408,7 +415,10 @@
         img.src = a.getAttribute("href");
         img.alt = (a.querySelector("img") || {}).alt || "";
       }
-      cap.textContent = a.dataset.caption || img.alt;
+      cap.textContent = a.hasAttribute("data-caption") ? a.dataset.caption : img.alt;  // Graphics pieces show no name, his ask
+      cap.hidden = !cap.textContent;
+      own.textContent = a.dataset.own || "";
+      own.hidden = !a.dataset.own;
     }
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a[data-lightbox]");

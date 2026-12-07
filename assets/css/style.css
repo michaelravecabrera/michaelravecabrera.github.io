@@ -723,3 +723,18 @@ h3, .proof strong, .browse-label strong, .more-text strong { text-wrap: balance;
 .form label small { margin-top: -4px; }
 /* Workflow ticker sits in the page width like Home's logos (12-07) */
 @media (max-width: 760px) { .work-ticker .ticker-view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } }
+/* Ownership lines (12-07): Home Featured note and the image lightbox */
+.work-note { max-width: none; margin: -4px 0 24px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.work-note a, .page-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lightbox .lb-own { margin: 12px 0 0; font-size: 13px; font-weight: 700; text-align: center; color: #9aa0a8; }
+.lightbox figcaption[hidden] + .lb-own { margin-top: 12px; }
+.vbox-own { font-weight: 700; }
+.cat-own { margin: -14px 0 24px; max-width: 70ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.page-head .page-note { max-width: none; }  /* ownership notes span the row, his ask 12-07 */
+.lb-prev, .lb-next { background: #fff; color: var(--ink); box-shadow: 0 4px 18px rgba(0, 0, 0, .45); }  /* white like the close button, his ask 12-07 */
+.lb-prev:hover, .lb-next:hover { background: #e4e6ea; }
+/* the "all work" cards under the video player go white too, so they don't sink into the dim backdrop (12-07) */
+.vbox-browse .browse-card { background: #fff; color: var(--ink); box-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
+.vbox-browse .browse-card:hover { background: #e4e6ea; }
+.vbox-browse .browse-label > span { color: var(--muted); }  /* only the "60 pieces" line, not the words inside the title */
+.vbox-browse .browse-ico { background: #eef0f3; }
