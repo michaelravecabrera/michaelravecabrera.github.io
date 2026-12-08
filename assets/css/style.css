@@ -155,6 +155,7 @@ a.chip { text-decoration: none; transition: color .2s, border-color .2s; }
 .vbox-note .ai-tag { filter: invert(1); opacity: 1; margin: -3px 8px 0 0; vertical-align: middle; cursor: default; }
 .vbox-browse { width: max-content; max-width: 100%; cursor: default; }
 .vbox-tip { font-size: 14px; color: rgba(255, 255, 255, .62); }
+.vbox-note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }  /* the phone-only Drive link (12-07) */
 .vbox.has-note .vbox-tip + .vbox-browse, .vbox-note + .vbox-tip { margin-top: -8px; }
 html.has-vbox { overflow: hidden; scrollbar-gutter: stable; }
 @keyframes vbox-in { from { opacity: 0; } }
@@ -401,6 +402,7 @@ html.has-vbox { overflow: hidden; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) { .is-poking .browse-card, .is-poking .browse-go { animation: none; } .browse-card::after { display: none; } }
 
 /* preview loops on featured cards */
+.media-loop { cursor: default; }  /* loop-only tiles open nothing (12-07) */
 .media video.loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .45s ease; }
 .media:hover video.loop { transform: scale(1.03); }
 

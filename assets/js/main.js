@@ -125,8 +125,10 @@
   }
   function pauseLoop(el) { var v = loopVideo(el); if (v) v.pause(); }
 
+  // phones, portrait or landscape; Drive's player can get stuck there when it tries to autoplay (12-07)
+  var phone = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 500px)");
   function playerSrc(el) {
-    if (el.dataset.drive) return "https://drive.google.com/file/d/" + el.dataset.drive + "/preview?autoplay=1";
+    if (el.dataset.drive) return "https://drive.google.com/file/d/" + el.dataset.drive + "/preview" + (phone.matches ? "" : "?autoplay=1");
     return "https://www.youtube-nocookie.com/embed/" + el.dataset.yt + "?autoplay=1&rel=0&playsinline=1&vq=hd1080";
   }
 
@@ -168,6 +170,18 @@
     close.innerHTML = "&times;";
     close.addEventListener("click", closePlayer);
     vbox.append(holder, close);
+    if (el.dataset.drive && phone.matches) {  // way out if the player still won't play, his wording
+      var stuck = document.createElement("p");
+      stuck.className = "vbox-note vbox-tip";
+      var link = document.createElement("a");
+      link.href = "https://drive.google.com/file/d/" + el.dataset.drive + "/view";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "open it in Google Drive";
+      stuck.append("Not playing? Try a desktop, laptop, or tablet, or ", link, ".");
+      vbox.appendChild(stuck);
+      vbox.classList.add("has-note");
+    }
     if (el.dataset.note) {
       var note = document.createElement("p");
       note.className = "vbox-note";
@@ -179,10 +193,10 @@
       vbox.appendChild(note);
       vbox.classList.add("has-note");
     }
-    if (el.dataset.drive) {  // Drive picks a low quality on its own and we can't set it, his wording
+    if (el.dataset.drive && !phone.matches) {  // Drive picks a low quality on its own and we can't set it, his wording; phones get the "Not playing?" line instead
       var tip = document.createElement("p");
       tip.className = "vbox-note vbox-tip";
-      tip.textContent = "For the best experience, set the quality to 720p, 1080p, or higher in the player's settings.";
+      tip.textContent = "For the best experience, set the quality to 1080p or the highest option in the player's settings.";
       vbox.appendChild(tip);
       vbox.classList.add("has-note");
     }
