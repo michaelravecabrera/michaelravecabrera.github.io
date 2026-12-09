@@ -228,6 +228,7 @@
     if (window.MC_PREVIEW) return;
     var el = e.target.closest(".media[data-yt], .media[data-drive]");
     if (!el) return;
+    if (el.dataset.drive && phone.matches) return;  // phones: Drive's embed stalls there, so the link opens Drive in this tab and Back returns here (his ask 12-09)
     e.preventDefault();
     openPlayer(el);
   });
