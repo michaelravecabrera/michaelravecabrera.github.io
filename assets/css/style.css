@@ -147,6 +147,12 @@ a.chip { text-decoration: none; transition: color .2s, border-color .2s; }
 .vbox.is-tall .vbox-frame { width: min(100%, (100vh - 144px) * 9 / 16); aspect-ratio: 9 / 16; }
 @supports (height: 100dvh) { .vbox-frame { width: min(100%, (100dvh - 144px) * 16 / 9); } .vbox.is-tall .vbox-frame { width: min(100%, (100dvh - 144px) * 9 / 16); } }
 .vbox iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* phones: thumbnail with a Watch in Drive button instead of the stalling embed (12-09) */
+.vbox-frame { position: relative; }
+.vbox-drive { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-decoration: none; overflow: hidden; }
+.vbox-drive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.vbox-drive small { position: relative; color: #fff; font-size: 15px; font-weight: 600; text-align: center; padding: 0 16px; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.vbox-drive span { position: relative; padding: 12px 20px; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; font-size: 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
 .vbox.has-note { align-content: center; gap: 18px; }
 .vbox.has-note .vbox-frame { width: min(100%, (100vh - 240px) * 16 / 9); }
 .vbox.has-note.is-tall .vbox-frame { width: min(100%, (100vh - 240px) * 9 / 16); }

@@ -162,7 +162,21 @@
       holder.style.aspectRatio = r[0] + " / " + r[1];
       holder.style.width = "min(100%, (100vh - 144px) * " + r[0] + " / " + r[1] + ")";
     }
-    holder.appendChild(frame);
+    if (el.dataset.drive && phone.matches) {  // phones: Drive's embed stalls, so a button opens Drive in this tab and the notes stay in view (his idea 12-09)
+      var go = document.createElement("a");
+      go.className = "vbox-drive";
+      go.href = "https://drive.google.com/file/d/" + el.dataset.drive + "/view";
+      var thumb = el.querySelector("img:not(.fit-bg)");
+      if (thumb) { thumb = thumb.cloneNode(); thumb.loading = "eager"; thumb.alt = ""; go.appendChild(thumb); }
+      var msg = document.createElement("small");
+      msg.textContent = "Videos can't play here on mobile.";
+      var lab = document.createElement("span");
+      lab.textContent = "▶ Watch in Drive";
+      go.append(msg, lab);
+      holder.appendChild(go);
+    } else {
+      holder.appendChild(frame);
+    }
     var close = document.createElement("button");
     close.type = "button";
     close.className = "lb-btn lb-close";
@@ -170,18 +184,6 @@
     close.innerHTML = "&times;";
     close.addEventListener("click", closePlayer);
     vbox.append(holder, close);
-    if (el.dataset.drive && phone.matches) {  // way out if the player still won't play, his wording
-      var stuck = document.createElement("p");
-      stuck.className = "vbox-note vbox-tip";
-      var link = document.createElement("a");
-      link.href = "https://drive.google.com/file/d/" + el.dataset.drive + "/view";
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "open it in Google Drive";
-      stuck.append("Not playing? Try a desktop, laptop, or tablet, or ", link, ".");
-      vbox.appendChild(stuck);
-      vbox.classList.add("has-note");
-    }
     if (el.dataset.note) {
       var note = document.createElement("p");
       note.className = "vbox-note";
@@ -218,7 +220,7 @@
     document.body.appendChild(vbox);
     document.documentElement.classList.add("has-vbox");
     loopCards.forEach(pauseLoop);
-    frame.focus();
+    (holder.firstChild || frame).focus();
   }
 
   if (window.MC_PREVIEW) {
