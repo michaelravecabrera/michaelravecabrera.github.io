@@ -250,6 +250,15 @@ html.has-vbox { overflow: hidden; scrollbar-gutter: stable; }
 .about-copy .about-role { font: 700 clamp(22px, 2.2vw, 30px)/1.2 var(--display); letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 28px; }
 .about-copy p { font-size: 19px; margin-bottom: 18px; max-width: 60ch; }
 .about-copy .btns { margin-top: 28px; }
+.about-more.is-collapsed { max-height: 3.4em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 5%, transparent); mask-image: linear-gradient(#000 5%, transparent); }
+.about-more.is-collapsed p:last-child { margin-bottom: 0; }
+.about-toggle { display: inline-flex; align-items: center; gap: 12px; margin-top: 2px; padding: 4px 0; background: none; border: 0; color: var(--ink); font: 700 18px/1.2 var(--body); cursor: pointer; }
+.about-toggle-text { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.about-toggle:hover .about-toggle-text { text-decoration-color: var(--muted); }
+.about-toggle .more-plus { margin-left: 0; width: 14px; height: 14px; }
+.about-toggle .more-plus::before { top: 5px; height: 4px; }
+.about-toggle .more-plus::after { left: 5px; width: 4px; height: 14px; }
+.about-toggle[aria-expanded="true"] .more-plus::after { display: none; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; border-top: 2px solid var(--ink); padding-top: 22px; }
 .facts dt { color: var(--muted); font-size: 15px; }
 .facts dd { margin: 4px 0 0; font: 700 20px/1.25 var(--display); }

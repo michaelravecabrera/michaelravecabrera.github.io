@@ -1,6 +1,20 @@
 (function () {
   "use strict";
 
+  // About: rest of the text opens under the first 3 paragraphs.
+  var aboutBtn = document.querySelector(".about-toggle");
+  if (aboutBtn) {
+    var aboutMore = document.getElementById(aboutBtn.getAttribute("aria-controls"));
+    aboutMore.classList.add("is-collapsed");
+    aboutBtn.hidden = false;
+    aboutBtn.addEventListener("click", function () {
+      var open = aboutBtn.getAttribute("aria-expanded") !== "true";
+      aboutBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      aboutMore.classList.toggle("is-collapsed", !open);
+      aboutBtn.querySelector(".about-toggle-text").textContent = open ? "Show less" : "Keep reading";
+    });
+  }
+
   // Phone-only note, hidden for the rest of the visit once closed.
   var note = document.querySelector(".mobile-note");
   if (note) {
