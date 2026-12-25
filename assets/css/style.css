@@ -757,3 +757,8 @@ h3, .proof strong, .browse-label strong, .more-text strong { text-wrap: balance;
 .vbox-browse .browse-card:hover { background: #e4e6ea; }
 .vbox-browse .browse-label > span { color: var(--muted); }  /* only the "60 pieces" line, not the words inside the title */
 .vbox-browse .browse-ico { background: #eef0f3; }
+/* "All ... work" button in the image lightbox (12-25) */
+.lightbox figure > img, .lightbox figure > video { min-height: 0; }
+.lightbox .vbox-browse { flex: none; margin-top: 16px; }
+@media (max-width: 760px) { .lightbox figure:has(.vbox-browse) { padding-bottom: 80px; } }
+.vbox.is-fit { padding-block: 24px; align-content: safe center; overflow-y: auto; }

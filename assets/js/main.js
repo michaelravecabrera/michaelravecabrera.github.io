@@ -223,8 +223,8 @@
       vbox.appendChild(own);
       vbox.classList.add("has-note");
     }
-    var browse = el.closest("#work") && document.querySelector(".work-head .browse");
-    if (browse) {  // Home Featured: the "all work" buttons sit under the player so nobody takes Featured as everything
+    var browse = document.querySelector(el.closest("#work") ? ".work-head .browse" : "#lightbox .browse");
+    if (browse) {  // the "all work" buttons sit under the player: both on Home, only video on the Video page
       var more = browse.cloneNode(true);
       more.className = "browse vbox-browse";
       vbox.appendChild(more);
@@ -233,6 +233,12 @@
     vbox.addEventListener("click", function (e) { if (e.target === vbox) closePlayer(); });
     document.body.appendChild(vbox);
     document.documentElement.classList.add("has-vbox");
+    if (browse && !el.closest("#work")) {  // Video page: long notes plus the button need room, so the player gives some up
+      vbox.classList.add("is-fit");
+      var w = holder.offsetWidth, h = holder.offsetHeight;
+      var over = vbox.lastChild.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + 48 - window.innerHeight;
+      if (over > 0) holder.style.maxWidth = Math.max(w - over * w / h, Math.min(w, 220)) + "px";
+    }
     loopCards.forEach(pauseLoop);
     (holder.firstChild || frame).focus();
   }
@@ -415,6 +421,14 @@
         go(el, true);
         history.replaceState(null, "", "#" + el.id);
       });
+    });
+    document.addEventListener("click", function (e) {  // "All ... work" in the lightbox: close it and go to the top of the list
+      if (!e.target.closest('.vbox-browse a[href="' + group.dataset.jump + '"]')) return;
+      e.preventDefault();
+      closePlayer();
+      if (box && box.open) box.close();
+      go(scope, true);
+      history.replaceState(null, "", group.dataset.jump);
     });
     var ticking = false;
     window.addEventListener("scroll", function () {
