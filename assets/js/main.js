@@ -223,8 +223,8 @@
       vbox.appendChild(own);
       vbox.classList.add("has-note");
     }
-    var browse = document.querySelector(el.closest("#work") ? ".work-head .browse" : "#lightbox .browse");
-    if (browse) {  // the "all work" buttons sit under the player: both on Home, only video on the Video page
+    var browse = document.querySelector("#lightbox .browse");
+    if (browse) {  // the "all work" button sits under the player
       var more = browse.cloneNode(true);
       more.className = "browse vbox-browse";
       vbox.appendChild(more);
@@ -233,7 +233,7 @@
     vbox.addEventListener("click", function (e) { if (e.target === vbox) closePlayer(); });
     document.body.appendChild(vbox);
     document.documentElement.classList.add("has-vbox");
-    if (browse && !el.closest("#work")) {  // Video page: long notes plus the button need room, so the player gives some up
+    if (browse) {  // long notes plus the button need room, so the player gives some up
       vbox.classList.add("is-fit");
       var w = holder.offsetWidth, h = holder.offsetHeight;
       var over = vbox.lastChild.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + 48 - window.innerHeight;
@@ -554,17 +554,17 @@
     pairLabels();
   }
 
-  // Home Featured cards link here as #play-<id>: open the list it's in, bring the card up, and play it.
-  var want = /^#play-(.+)$/.exec(location.hash);
+  // #at-<id> (Home Featured) brings the card up; #play-<id> (links in applications) also plays it.
+  var want = /^#(play|at)-(.+)$/.exec(location.hash);
   if (want) {
-    var target = document.querySelector('.media[data-yt="' + want[1].replace(/"/g, "") + '"]');
+    var target = document.querySelector('.media[data-yt="' + want[2].replace(/"/g, "") + '"]');
     if (target) {
       var list = target.closest(".is-collapsed");
       if (list) { list.classList.remove("is-collapsed"); var more = list.nextElementSibling; if (more && more.classList.contains("more")) more.remove(); }
       var sec = target.closest("section[id]");
       history.replaceState(null, "", location.pathname + location.search + (sec ? "#" + sec.id : ""));
       target.scrollIntoView({ block: "center" });
-      if (window.MC_PREVIEW) target.focus({ preventScroll: true });
+      if (want[1] === "at" || window.MC_PREVIEW) target.focus({ preventScroll: true });
       else openPlayer(target);
     }
   }

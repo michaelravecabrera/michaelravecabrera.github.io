@@ -624,7 +624,7 @@ html.has-vbox { overflow: hidden; scrollbar-gutter: stable; }
 .more-plus::after { left: 9px; right: auto; width: 4px; top: 0; height: 22px; }
 .ai-sys-more[open] .more-plus::after { display: none; }
 .ai-sys-more[open] > summary { margin-bottom: 24px; }
-.hood { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hood { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hood li { background: var(--paper); border-radius: 10px; padding: 20px; }
 .hood-ico { display: block; width: 44px; height: 44px; margin-bottom: 12px; }
 .hood h3 { font-size: 17px; margin-bottom: 6px; }
