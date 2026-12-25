@@ -562,7 +562,7 @@
       var list = target.closest(".is-collapsed");
       if (list) { list.classList.remove("is-collapsed"); var more = list.nextElementSibling; if (more && more.classList.contains("more")) more.remove(); }
       var sec = target.closest("section[id]");
-      history.replaceState(null, "", location.pathname + location.search + (sec ? "#" + sec.id : ""));
+      history.replaceState(null, "", location.pathname + location.search + (sec && want[1] === "play" ? "#" + sec.id : ""));  // a section hash would pull #at- back to the heading
       target.scrollIntoView({ block: "center" });
       if (want[1] === "at" || window.MC_PREVIEW) target.focus({ preventScroll: true });
       else openPlayer(target);
